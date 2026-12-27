@@ -1,0 +1,535 @@
+/* =========================================================
+   Colour Palette & Design Tokens
+   ========================================================= */
+:root {
+  --color-navy: #0f172a;
+  --color-navy-soft: #1e293b;
+  --color-primary: #1d4ed8;
+  --color-primary-bright: #2563eb;
+  --color-primary-hover: #1e40af;
+  --color-accent: #0ea5e9;
+  --color-accent-soft: #e0f2fe;
+
+  --color-bg: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-surface-tint: #f8fafc;
+
+  --color-text: #334155;
+  --color-heading: #0f172a;
+  --color-muted: #64748b;
+  --color-border: #cbd5e1;
+  --color-border-soft: #e2e8f0;
+  --color-success: #0f766e;
+  --color-error: #b91c1c;
+
+  --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.12),
+                 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-photo: 0 14px 28px -10px rgba(15, 23, 42, 0.22);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+/* =========================================================
+   Global Reset & Element Selectors
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.08), transparent 36%);
+}
+
+header {
+  display: block;
+}
+
+nav {
+  display: block;
+}
+
+main {
+  display: block;
+}
+
+footer {
+  display: block;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+h2 {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-heading);
+  border-bottom: 2px solid var(--color-accent-soft);
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary-hover);
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--color-heading);
+  background-color: var(--color-surface-tint);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  background-color: var(--color-surface);
+  border-color: var(--color-primary-bright);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+input:user-invalid,
+textarea:user-invalid {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1);
+}
+
+input:user-valid,
+textarea:user-valid {
+  border-color: var(--color-success);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+/* =========================================================
+   Header (ID + Class Selectors)
+   ========================================================= */
+#page-header {
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-primary) 58%, var(--color-accent) 100%);
+  color: #ffffff;
+  text-align: center;
+  border-bottom: 4px solid var(--color-navy);
+}
+
+.header-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 24px 44px;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e0f2fe;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+}
+
+.tagline {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: rgba(241, 245, 249, 0.94);
+}
+
+/* =========================================================
+   Navigation Bar
+   ========================================================= */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border-soft);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-navy-soft);
+  border-radius: 999px;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--color-primary);
+  background-color: var(--color-accent-soft);
+  outline: none;
+}
+
+/* =========================================================
+   Main Layout & Section Cards (Box Model Showcase)
+   ========================================================= */
+.container {
+  max-width: 880px;
+  margin: 28px auto 36px;
+  padding: 0 20px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+  padding: 28px 32px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary-bright), var(--color-accent));
+}
+
+.card:last-child {
+  margin-bottom: 0;
+}
+
+.section-intro {
+  margin-bottom: 18px;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   About Section (ID + Class + Profile Photo)
+   ========================================================= */
+#about::before {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+.about-layout {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.highlight-item {
+  padding: 12px 14px;
+  background-color: var(--color-surface-tint);
+  border: 1px solid var(--color-border-soft);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.highlight-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.highlight-value {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.profile-frame {
+  flex: 0 0 210px;
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%);
+  border: 1.5px solid #bfdbfe;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-photo);
+}
+
+#profile-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  background-color: #ffffff;
+  border: 3px solid #ffffff;
+  border-radius: var(--radius-sm);
+}
+
+.profile-caption {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-navy-soft);
+}
+
+/* =========================================================
+   Skills Section
+   ========================================================= */
+#skills::before {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-primary-bright));
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-item {
+  padding: 16px 18px;
+  background-color: var(--color-surface-tint);
+  border: 1px solid var(--color-border-soft);
+  border-left: 4px solid var(--color-primary-bright);
+  border-radius: var(--radius-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.skill-item:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 8px 18px -10px rgba(29, 78, 216, 0.28);
+}
+
+.skill-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   Contact Section & Form
+   ========================================================= */
+#contact::before {
+  background: linear-gradient(90deg, var(--color-navy), var(--color-primary));
+}
+
+.contact-form {
+  margin-top: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 12px 26px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-primary-bright) 0%, var(--color-primary) 100%);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 8px 18px -8px rgba(29, 78, 216, 0.6);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#submit-btn:hover,
+#submit-btn:focus-visible {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px -10px rgba(29, 78, 216, 0.72);
+  outline: none;
+}
+
+#submit-btn:active {
+  transform: translateY(0);
+}
+
+.form-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.site-footer {
+  margin-top: 12px;
+  color: #cbd5e1;
+  background-color: var(--color-navy);
+  border-top: 4px solid var(--color-primary-bright);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  font-size: 0.9rem;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.back-to-top {
+  font-weight: 600;
+  color: #7dd3fc;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* =========================================================
+   Responsive Design
+   ========================================================= */
+@media (max-width: 720px) {
+  .header-inner {
+    padding: 42px 20px 38px;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+
+  .about-layout {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .profile-frame {
+    flex: none;
+    width: 190px;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-list {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
